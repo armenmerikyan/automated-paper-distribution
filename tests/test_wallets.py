@@ -1,7 +1,9 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
+from app import server
 from app.pdf import draw
 from app.wallets import NETWORKS, b58check, make_wallet, parse_amount
 
@@ -27,6 +29,15 @@ class WalletTests(unittest.TestCase):
         for value in ("0", "-1", "1.123456789", "1e3", "abc"):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 parse_amount(value)
+
+    def test_funding_requires_indexer_before_keys_are_written(self):
+        with tempfile.TemporaryDirectory() as directory:
+            data = Path(directory)
+            (data / "funding-address.json").write_text('{"network":"testnet","address":"example"}')
+            with patch.object(server, "DATA", data), patch.object(server, "INDEXER", ""):
+                with self.assertRaisesRegex(ValueError, "CATECASH_INDEXER"):
+                    server.generate(1, "1", True)
+            self.assertFalse((data / "batches").exists())
 
 
 if __name__ == "__main__":

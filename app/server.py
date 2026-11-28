@@ -90,6 +90,8 @@ def generate(count, amount, fund):
     units = parse_amount(amount) if fund else 0
     if fund and not (DATA / "funding-address.json").exists():
         raise ValueError("Create and fund the funding wallet first")
+    if fund and not INDEXER:
+        raise ValueError("Configure CATECASH_INDEXER before funding a batch")
     batch_id = secrets.token_hex(12)
     batch_dir = DATA / "batches" / batch_id
     private_dir(batch_dir)

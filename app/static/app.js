@@ -12,6 +12,10 @@ async function refresh() {
   $('funding-address').textContent = data.funding_address || 'No funding address yet';
   $('create-funding').textContent = data.funding_address ? 'Funding wallet ready' : 'Create funding wallet';
   $('create-funding').disabled = Boolean(data.funding_address);
+  $('fund').disabled = !data.indexer_configured;
+  $('funding-hint').textContent = data.indexer_configured
+    ? 'Funding broadcasts a transaction. Check the address and total before you continue. The PDF contains private spending keys.'
+    : 'Funding needs this operator’s CATECASH_INDEXER setting. Unfunded PDF generation is ready now.';
 }
 $('create-funding').onclick = async () => {
   $('create-funding').disabled = true;
