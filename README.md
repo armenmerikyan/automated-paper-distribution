@@ -15,10 +15,11 @@ mkdir -m 700 data
 export ZINGO_CLI=/absolute/path/to/catecash/zingolib-cli
 export CATECASH_NETWORK=testnet
 export CATECASH_INDEXER=https://your-catecash-testnet-indexer
+export PAPER_PORT=18765
 .venv/bin/python -m app.server
 ```
 
-Open <http://127.0.0.1:8765>. Create a funding wallet, transfer CATE to the displayed address, wait for confirmations, then choose a count and amount. Leave **Fund these wallets now** unchecked to generate unfunded wallets. The app does not hold an API key or seed in environment variables. `CATECASH_INDEXER` is a nonsecret indexer URL.
+Open <http://127.0.0.1:18765>. Change `PAPER_PORT` if that port is occupied. Create a funding wallet, transfer CATE to the displayed address, wait for confirmations, then choose a count and amount. Leave **Fund these wallets now** unchecked to generate unfunded wallets. The app does not hold an API key or seed in environment variables. `CATECASH_INDEXER` is a nonsecret indexer URL.
 
 This is a local operator tool, not a public hosted site. Keep it bound to loopback. A container deployment needs a separate signer design that mounts funding credentials read only; this repository does not include a deployment configuration yet.
 
