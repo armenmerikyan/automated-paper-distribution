@@ -7,6 +7,7 @@ from cryptography.hazmat.primitives import serialization
 ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 ORDER = int("FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141", 16)
 NETWORKS = {
+    "devnet": {"address": bytes.fromhex("1fc0"), "wif": bytes.fromhex("f0"), "genesis": "6b9c4d783359202111571c123309b2c0511d1bf9036f74dee4921f04e1f0a9cf", "chain": "catecash-devnet"},
     "testnet": {"address": bytes.fromhex("0784"), "wif": bytes.fromhex("d3"), "genesis": "15999c77e978a180c2f3fe2ec8478f8123e5c923f20bedaaf1b156fc38c4dda2", "chain": "catecash-testnet"},
     "mainnet": {"address": bytes.fromhex("0684"), "wif": bytes.fromhex("d2"), "genesis": "050bf7476db81684aeb38337fc931bd8bc4480fde43fb0a14fef172f85c5c323", "chain": "catecash-mainnet"},
 }
